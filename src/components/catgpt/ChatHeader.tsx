@@ -128,7 +128,7 @@ export function ChatHeader({
             {messageCount > 0 && (
               <MenuRoot size='sm'>
                 <MenuTrigger className='inline-flex h-8 w-8 items-center justify-center rounded-[8px] p-0 text-text-muted hover:bg-sidebar-hover hover:text-text'>
-                  <MoreHorizontal className='size-4' strokeWidth={1.5} />
+                  <MoreHorizontal className='size-4 shrink-0' strokeWidth={1.5} />
                 </MenuTrigger>
                 <MenuContent side='bottom' align='end' width={196}>
                   <MenuItem

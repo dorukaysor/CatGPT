@@ -1,9 +1,9 @@
-import { BookOpen, Code2, Image, PenLine } from 'lucide-react';
+import { BookOpen, Code2, Compass, PenLine } from 'lucide-react';
 import { motion } from 'motion/react';
 import type { LanguagePack } from '@/lib/meow-generator';
 
 const ICONS = {
-  image: Image,
+  compass: Compass,
   pen: PenLine,
   book: BookOpen,
   code: Code2,

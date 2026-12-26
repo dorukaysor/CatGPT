@@ -3,9 +3,11 @@
   # CatGPT
 
   A calm, editorial AI chatbot where every answer is a carefully deliberated meow.  
-  An updated version of [MeowGPT](https://dmitthedazed.github.io/MeowGPT/) ([source](https://github.com/dmitthedazed/MeowGPT/))
+  An updated version of [MeowGPT](https://dmitthedazed.github.io/MeowGPT/) ([source](https://github.com/dmitthedazed/MeowGPT/)). Inspired from [CatGPT](https://catgpt.wvd.io/)
 
 </div>
+
+![dashboard](public/screenshots/welcome.png)
 
 ## Features
 
@@ -15,8 +17,13 @@
 - **3 models:** CatGPT, CatGPT Turbo, and CatGPT Mini.
 - **Voice mode:** Real recorded cat meow & purr audio clips bundled locally in `public/audio/`.
 - **14 Explore tools & GPTs:** Image studio (with `1:1`, `4:3`, and `16:9` framing), Internet speed test, Document analyzer, Meeting summarizer, Next year predictor, Height counter, Calculator (with 4×5 keypad, `%`/`^`, staged compute animation, and metered invoices), Coin flip oracle, Are you awake detector, Password strength, Is it Friday engine, Battery estimator, Color picker AI, and Age verifier.
-- **2-tier subscription system:** `Free` and `Plus` (`Weekly`, `Monthly`, `Yearly`, and a developer-only `Lifetime` tier) with real expiration tracking stored locally in the browser. Tap the "made by doruk" text in the account menu 7 time to get a suprise
+- **2-tier subscription system:** `Free` and `Plus` (`Weekly`, `Monthly`, `Yearly`, and a developer-only `Lifetime` tier) with real expiration tracking stored locally in the browser. *Tap the "made by doruk" text in the account menu **7 times** to get a suprise.*
 - **Privacy first:** All data stays in `localStorage`. No cookies, no analytics, no backend.
+
+<p align="center">
+  <img src="public/screenshots/chat.png" alt="Chat on desktop" height="340">&nbsp;&nbsp;<img src="public/screenshots/mobile-chat.png" alt="Chat on mobile" height="340">
+</p>
+
 
 ## Run locally
 

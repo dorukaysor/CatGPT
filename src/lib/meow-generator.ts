@@ -47,7 +47,7 @@ export interface LanguagePack {
   emptySubline: string;
   composerPlaceholder: string;
   disclaimer: string;
-  suggestions: Array<{ label: string; prompt: string; icon: 'image' | 'pen' | 'book' | 'code' }>;
+  suggestions: Array<{ label: string; prompt: string; icon: 'compass' | 'pen' | 'book' | 'code' }>;
   tokens: string[];
   lowercaseOnly?: boolean;
   reasoningPool: string[];
@@ -65,7 +65,7 @@ export const LANGUAGE_PACKS: Record<LanguageCode, LanguagePack> = {
     composerPlaceholder: 'Message CatGPT',
     disclaimer: 'CatGPT can make mistakes. Check important info.',
     suggestions: [
-      { label: 'Draw a cat', prompt: 'Draw a cat sitting in warm sunlight', icon: 'image' },
+      { label: 'Plan a weekend', prompt: 'Plan a relaxing three-day weekend itinerary', icon: 'compass' },
       { label: 'Poem about a mouse', prompt: 'Write a short poem about a cautious mouse', icon: 'pen' },
       { label: 'Why do cats purr', prompt: 'Why do cats purr when they are relaxed', icon: 'book' },
       { label: 'Debug my code', prompt: 'Write a clean function to fix an async race condition', icon: 'code' },
@@ -112,7 +112,7 @@ export const LANGUAGE_PACKS: Record<LanguageCode, LanguagePack> = {
     composerPlaceholder: '给 CatGPT 发送消息',
     disclaimer: 'CatGPT 可能会出错，请核查重要信息。',
     suggestions: [
-      { label: '画一只猫', prompt: '画一只在阳光下休息的猫', icon: 'image' },
+      { label: '规划周末', prompt: '帮我规划一个轻松的三天周末行程', icon: 'compass' },
       { label: '老鼠小诗', prompt: '写一首关于谨慎小老鼠的短诗', icon: 'pen' },
       { label: '为什么呼噜', prompt: '为什么猫放松时会发出呼噜声', icon: 'book' },
       { label: '写段代码', prompt: '写一个简洁的函数代码', icon: 'code' },
@@ -145,7 +145,7 @@ export const LANGUAGE_PACKS: Record<LanguageCode, LanguagePack> = {
     composerPlaceholder: 'CatGPTにメッセージを送信',
     disclaimer: 'CatGPTは間違えることがあります。重要な情報はご確認ください。',
     suggestions: [
-      { label: '猫を描く', prompt: '日向で座っている猫を描いて', icon: 'image' },
+      { label: '週末の計画', prompt: 'のんびり過ごせる三連休の計画を立てて', icon: 'compass' },
       { label: 'ネズミの詩', prompt: '慎重なネズミについての短い詩を書いて', icon: 'pen' },
       { label: 'ゴロゴロの理由', prompt: '猫がゴロゴロ鳴く理由を教えて', icon: 'book' },
       { label: 'コードを書く', prompt: 'シンプルな関数コードを書いて', icon: 'code' },
@@ -179,7 +179,7 @@ export const LANGUAGE_PACKS: Record<LanguageCode, LanguagePack> = {
     composerPlaceholder: 'Meow CatGPT',
     disclaimer: 'Meow meow purr. Mew mrrp meow.',
     suggestions: [
-      { label: 'Meow meow', prompt: 'Meow draw meow cat', icon: 'image' },
+      { label: 'Meow plan', prompt: 'Meow plan purr nap meow', icon: 'compass' },
       { label: 'Purr mrrp', prompt: 'Write meow poem purr', icon: 'pen' },
       { label: 'Meow?', prompt: 'Why purr meow mew', icon: 'book' },
       { label: 'Meow code', prompt: 'Meow code mrrp', icon: 'code' },
@@ -205,7 +205,7 @@ export const LANGUAGE_PACKS: Record<LanguageCode, LanguagePack> = {
     composerPlaceholder: 'Message CatGPT',
     disclaimer: 'CatGPT can make mistakes. Check important info.',
     suggestions: [
-      { label: 'Draw a cat', prompt: 'draw a dramatic little cat', icon: 'image' },
+      { label: 'Plan a weekend', prompt: 'plan a cozy three-day weekend for me', icon: 'compass' },
       { label: 'Mouse poem', prompt: 'write a tiny poem about a mouse', icon: 'pen' },
       { label: 'Why cats purr', prompt: 'why do cats purr like tiny engines', icon: 'book' },
       { label: 'Write code', prompt: 'write a clean async helper', icon: 'code' },
@@ -231,7 +231,7 @@ export const LANGUAGE_PACKS: Record<LanguageCode, LanguagePack> = {
     composerPlaceholder: 'Message CatGPT',
     disclaimer: 'CatGPT can make mistakes. Check important info.',
     suggestions: [
-      { label: 'Draw a cat', prompt: 'draw a cat in sunlight', icon: 'image' },
+      { label: 'Plan a weekend', prompt: 'plan a chill three-day weekend itinerary', icon: 'compass' },
       { label: 'Mouse story', prompt: 'write a short story about a mouse', icon: 'pen' },
       { label: 'Purr science', prompt: 'explain how cats purr', icon: 'book' },
       { label: 'Write code', prompt: 'write a clean utility function', icon: 'code' },
@@ -257,7 +257,7 @@ export const LANGUAGE_PACKS: Record<LanguageCode, LanguagePack> = {
     composerPlaceholder: 'Message CatGPT',
     disclaimer: 'CatGPT can make mistakes. Check important info.',
     suggestions: [
-      { label: 'Draft brief', prompt: 'Draft a visual brief for a cat campaign', icon: 'image' },
+      { label: 'Q4 roadmap', prompt: 'Outline a concise Q4 product roadmap', icon: 'compass' },
       { label: 'Executive memo', prompt: 'Write a short stakeholder poem on mice', icon: 'pen' },
       { label: 'KPI analysis', prompt: 'Analyze the benefits of purring', icon: 'book' },
       { label: 'Write code', prompt: 'Ship a clean TypeScript service', icon: 'code' },
@@ -292,7 +292,7 @@ export const LANGUAGE_PACKS: Record<LanguageCode, LanguagePack> = {
     composerPlaceholder: 'Message CatGPT',
     disclaimer: 'CatGPT can make mistakes. Check important info.',
     suggestions: [
-      { label: 'Sunlit cat', prompt: 'Draw a cat by the window', icon: 'image' },
+      { label: 'Evening rain', prompt: 'Write a haiku about evening rain and quiet rooms', icon: 'compass' },
       { label: 'Mouse verse', prompt: 'Write a poem about a mouse', icon: 'pen' },
       { label: 'Quiet purr', prompt: 'Why do cats purr softly', icon: 'book' },
       { label: 'Write code', prompt: 'Write a simple helper', icon: 'code' },
@@ -335,7 +335,7 @@ export const LANGUAGE_PACKS: Record<LanguageCode, LanguagePack> = {
     composerPlaceholder: 'Message CatGPT',
     disclaimer: 'CatGPT can make mistakes. Check important info.',
     suggestions: [
-      { label: 'Draw a cat', prompt: 'Draw a sea-worthy cat', icon: 'image' },
+      { label: 'Chart a voyage', prompt: 'Plan a calm weekend voyage across open waters', icon: 'compass' },
       { label: 'Mouse shanty', prompt: 'Write a poem about a deck mouse', icon: 'pen' },
       { label: 'Why cats purr', prompt: 'Why do cats purr below deck', icon: 'book' },
       { label: 'Write code', prompt: 'Write a utility script', icon: 'code' },

@@ -418,7 +418,7 @@ function SidebarBody({
                                     : 'opacity-70 md:opacity-0 md:group-hover:opacity-100 md:data-popup-open:opacity-100',
                                 )}
                               >
-                                <MoreHorizontal className='size-3.5' strokeWidth={1.5} />
+                                <MoreHorizontal className='size-3.5 shrink-0' strokeWidth={1.5} />
                               </MenuTrigger>
                               <MenuContent side='bottom' align='end' width={156}>
                                 <MenuItem

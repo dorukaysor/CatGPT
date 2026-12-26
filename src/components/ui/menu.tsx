@@ -12,6 +12,7 @@ import {
 } from 'react';
 import { Check, ChevronRight } from 'lucide-react';
 import { Menu as M } from '@animate-ui/react/primitives/base-ui/menu';
+import { cn } from '@/lib/utils';
 
 // ============================================================================
 // Style system (adapted for Astro + Warm Paper & Terracotta Clay tokens)
@@ -24,7 +25,7 @@ export type MenuAlign = 'start' | 'center' | 'end';
 export type MenuCheckAnimation = 'draw' | 'pop';
 
 const cx = (...parts: Array<string | false | null | undefined>) =>
-  parts.filter(Boolean).join(' ');
+  cn(parts);
 
 const SIZES: Record<
   MenuSize,
