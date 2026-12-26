@@ -1,0 +1,74 @@
+---
+import { Font } from 'astro:assets';
+import '@/styles/global.css';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string[];
+}
+
+const {
+  title = 'CatGPT',
+  description = 'CatGPT — a conversational AI assistant for writing, analysis, and creative work.',
+  keywords = ['CatGPT', 'AI assistant', 'Chat', 'Productivity'],
+} = Astro.props;
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+const baseSite = Astro.site ?? new URL(Astro.url.origin);
+const canonicalUrl = new URL(Astro.url.pathname, baseSite).href;
+const ogImageUrl = new URL(`${basePath}/og.png`, baseSite).href;
+---
+
+<!doctype html>
+<html lang='en'>
+  <head>
+    <meta charset='utf-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1' />
+    <meta name='description' content={description} />
+    <meta name='keywords' content={keywords.join(', ')} />
+    <link rel='canonical' href={canonicalUrl} />
+    <meta property='og:url' content={canonicalUrl} />
+    <meta property='og:title' content={title} />
+    <meta property='og:description' content={description} />
+    <meta property='og:type' content='website' />
+    <meta property='og:image' content={ogImageUrl} />
+    <meta name='twitter:card' content='summary_large_image' />
+    <meta name='twitter:title' content={title} />
+    <meta name='twitter:description' content={description} />
+    <meta name='twitter:image' content={ogImageUrl} />
+    <meta name='theme-color' content='#f4f1ea' media='(prefers-color-scheme: light)' />
+    <meta name='theme-color' content='#141210' media='(prefers-color-scheme: dark)' />
+    <link rel='icon' type='image/svg+xml' href={`${basePath}/favicon.svg?v=2`} />
+    <link rel='icon' type='image/png' sizes='32x32' href={`${basePath}/favicon-32x32.png?v=2`} />
+    <link rel='icon' type='image/x-icon' href={`${basePath}/favicon.ico?v=2`} />
+    <link rel='apple-touch-icon' sizes='180x180' href={`${basePath}/apple-touch-icon.png?v=2`} />
+    <meta name='generator' content={Astro.generator} />
+    <title>{title}</title>
+
+    <!-- Prevent theme and font-scale flash before React hydrates -->
+    <script is:inline>
+      try {
+        const raw = localStorage.getItem('catgpt:settings:v1');
+        const settings = raw ? JSON.parse(raw) : {};
+        const theme = settings.theme || 'system';
+        const isDark =
+          theme === 'dark' ||
+          (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', isDark);
+        if (settings.fontScale) {
+          document.documentElement.setAttribute('data-font-scale', settings.fontScale);
+        }
+      } catch {}
+    </script>
+
+    <!-- fonts -->
+    <Font cssVariable='--font-def-display' />
+    <Font cssVariable='--font-def-sans' />
+    <Font cssVariable='--font-def-serif' />
+    <Font cssVariable='--font-def-mono' />
+  </head>
+  <body class='h-dvh overflow-hidden bg-background text-text'>
+    <slot />
+  </body>
+</html>

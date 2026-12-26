@@ -1,0 +1,391 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────── 1. PRIMITIVES — Warm Paper & Terracotta Clay ───────── */
+:root {
+  --neutral-0: #fcfaf7;
+  --neutral-50: #f4f1ea;
+  --neutral-100: #ebe6dc;
+  --neutral-200: #dbd4c6;
+  --neutral-300: #c4baa8;
+  --neutral-500: #7c7468;
+  --neutral-600: #5e574d;
+  --neutral-700: #453f37;
+  --neutral-800: #2e2a24;
+  --neutral-900: #1d1a16;
+  --neutral-950: #141210;
+
+  --brand-300: #f0b297;
+  --brand-400: #e08a66;
+  --brand-500: #c96442;
+  --brand-700: #9e4326;
+  --brand-800: #7e341c;
+  --brand-900: #5f2614;
+}
+
+/* ───────── 2. SEMANTIC TOKENS (Light) ───────── */
+:root {
+  /* Surfaces */
+  --background: var(--neutral-50);
+  --surface: var(--neutral-0);
+  --surface-raised: var(--neutral-100);
+  --sidebar: #ece7dd;
+  --sidebar-hover: rgb(29 26 22 / 0.055);
+  --sidebar-active: var(--neutral-0);
+  --overlay: rgb(20 18 16 / 0.42);
+
+  /* Borders & focus */
+  --border: rgb(29 26 22 / 0.09);
+  --border-strong: rgb(29 26 22 / 0.16);
+  --ring: var(--brand-700);
+  --input: rgb(29 26 22 / 0.12);
+
+  /* Text */
+  --text: var(--neutral-900);
+  --text-secondary: var(--neutral-600);
+  --text-muted: var(--neutral-500);
+  --text-inverse: var(--neutral-0);
+
+  /* Brand roles */
+  --primary: var(--neutral-900);
+  --primary-hover: var(--neutral-800);
+  --primary-active: var(--neutral-950);
+  --primary-foreground: var(--neutral-0);
+
+  --accent-brand: var(--brand-500);
+  --accent-brand-ink: var(--brand-700);
+  --accent-brand-soft: rgb(201 100 66 / 0.12);
+
+  --secondary: var(--neutral-100);
+  --secondary-hover: var(--neutral-200);
+  --secondary-active: var(--neutral-300);
+  --secondary-foreground: var(--neutral-900);
+
+  /* shadcn/ui compatibility tokens */
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --muted: var(--surface-raised);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--accent-brand);
+  --accent-hover: var(--brand-700);
+  --accent-foreground: #fcfaf7;
+  --destructive: #b42318;
+  --destructive-foreground: #fcfaf7;
+  --sidebar-border: rgb(29 26 22 / 0.08);
+
+  /* Status */
+  --success: #166534;
+  --success-bg: rgb(22 101 52 / 0.1);
+  --warning: #854d0e;
+  --warning-bg: rgb(133 77 14 / 0.1);
+  --error: #b42318;
+  --error-bg: rgb(180 35 24 / 0.1);
+  --info: #375a7f;
+  --info-bg: rgb(55 90 127 / 0.1);
+
+  /* Radii (4px grid nested rhythm) */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Shadows (subtle neutral light-mode only) */
+  --shadow-sm: 0 1px 2px rgb(20 18 16 / 0.05);
+  --shadow-md: 0 4px 16px rgb(20 18 16 / 0.07);
+  --shadow-lg: 0 12px 32px rgb(20 18 16 / 0.1);
+
+  /* Z-index */
+  --z-dropdown: 50;
+  --z-sticky: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* Motion — one unified curve */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-base: 200ms;
+  --duration-slow: 340ms;
+  --transition-fast: var(--duration-fast) var(--ease-standard);
+  --transition-base: var(--duration-base) var(--ease-standard);
+  --transition-slow: var(--duration-slow) var(--ease-standard);
+
+  /* Typography scale control */
+  --chat-font-size: 0.9375rem;
+  --chat-line-height: 1.65;
+}
+
+.dark {
+  --background: #141210;
+  --surface: #1c1916;
+  --surface-raised: #26221d;
+  --sidebar: #100f0d;
+  --sidebar-hover: rgb(239 233 222 / 0.055);
+  --sidebar-active: #23201b;
+  --overlay: rgb(8 7 6 / 0.68);
+
+  --border: rgb(239 233 222 / 0.085);
+  --border-strong: rgb(239 233 222 / 0.16);
+  --ring: var(--brand-400);
+  --input: rgb(239 233 222 / 0.12);
+
+  --text: #efe9de;
+  --text-secondary: #b5ada0;
+  --text-muted: #8a8276;
+  --text-inverse: #141210;
+
+  /* Quiet off-white primary button on dark */
+  --primary: #efe9de;
+  --primary-hover: #dfd7c8;
+  --primary-active: #cbc2b2;
+  --primary-foreground: #141210;
+
+  --accent-brand: var(--brand-400);
+  --accent-brand-ink: var(--brand-300);
+  --accent-brand-soft: rgb(224 138 102 / 0.14);
+
+  --secondary: #26221d;
+  --secondary-hover: #312c25;
+  --secondary-active: #3a342c;
+  --secondary-foreground: #efe9de;
+
+  /* shadcn/ui compatibility tokens */
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: #1f1c18;
+  --popover-foreground: var(--text);
+  --muted: var(--surface-raised);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--accent-brand);
+  --accent-hover: var(--brand-300);
+  --accent-foreground: #141210;
+  --destructive: #e56a63;
+  --destructive-foreground: #141210;
+  --sidebar-border: rgb(239 233 222 / 0.075);
+
+  /* Status */
+  --success: #4cc38a;
+  --success-bg: rgb(76 195 138 / 0.12);
+  --warning: #e6b84d;
+  --warning-bg: rgb(230 184 77 / 0.12);
+  --error: #e56a63;
+  --error-bg: rgb(229 106 99 / 0.12);
+  --info: #7ab0d9;
+  --info-bg: rgb(122 176 217 / 0.12);
+
+  /* Dark mode depth relies on surface steps + hairlines */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-md: 0 4px 16px rgb(0 0 0 / 0.42);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.55);
+}
+
+/* Font scale preference */
+[data-font-scale='compact'] {
+  --chat-font-size: 0.875rem;
+  --chat-line-height: 1.58;
+}
+[data-font-scale='default'] {
+  --chat-font-size: 0.9375rem;
+  --chat-line-height: 1.65;
+}
+[data-font-scale='large'] {
+  --chat-font-size: 1.0625rem;
+  --chat-line-height: 1.68;
+}
+
+/* ───────── 3. TAILWIND BRIDGE ───────── */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-overlay: var(--overlay);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-text: var(--text);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-brand: var(--accent-brand);
+  --color-accent-brand-ink: var(--accent-brand-ink);
+  --color-accent-brand-soft: var(--accent-brand-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-active: var(--secondary-active);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
+  --color-info: var(--info);
+  --color-info-bg: var(--info-bg);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  --font-serif: var(--font-def-serif), Georgia, serif;
+  --font-display: var(--font-def-display), system-ui, sans-serif;
+  --font-sans: var(--font-def-sans), system-ui, sans-serif;
+  --font-mono: var(--font-def-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-text font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--accent-brand-soft);
+    color: var(--text);
+  }
+}
+
+/* Subtle custom scrollbars */
+.cat-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.cat-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.cat-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cat-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+.cat-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
+
+/* Streaming caret — only active while text is streaming */
+@keyframes cat-caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+.cat-caret {
+  display: inline-block;
+  width: 7px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  border-radius: 1.5px;
+  background-color: var(--accent-brand);
+  animation: cat-caret-blink 0.9s steps(2, start) infinite;
+}
+
+/* Active voice ring pulse — only mounted during active voice session */
+@keyframes cat-voice-ripple {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.48;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+.cat-voice-ring {
+  animation: cat-voice-ripple 1.8s var(--ease-standard) infinite;
+}
+
+/* Subtle dark button top highlight for crisp surface depth */
+.dark .btn-primary-highlight {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+/* Confetti fall for Calculator paywall unlock */
+@keyframes cat-confetti-fall {
+  0% {
+    transform: translate3d(0, -16px, 0) rotate(0deg);
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--cf-x, 24px), 105vh, 0) rotate(var(--cf-r, 540deg));
+    opacity: 0;
+  }
+}
+.cat-confetti-piece {
+  animation: cat-confetti-fall var(--cf-d, 2.2s) var(--ease-standard) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+  .cat-caret,
+  .cat-voice-ring,
+  .cat-confetti-piece {
+    animation: none;
+  }
+}
