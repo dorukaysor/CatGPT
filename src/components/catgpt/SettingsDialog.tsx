@@ -282,6 +282,7 @@ export function SettingsDialog({
                     size='xs'
                     onClick={() => playSynthesizedMeow('purr', settings.voiceMuted)}
                   >
+                    <Volume2 className='size-3.5' strokeWidth={1.5} />
                     <span>Sample 2</span>
                   </Button>
                 </div>
